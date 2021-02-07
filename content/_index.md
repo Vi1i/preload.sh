@@ -1,7 +1,7 @@
 ---
 title: "Home"
 date: 2021-02-01T21:04:01-06:00
-draft: true
+draft: false
 ---
 
 Welcome to **preload.sh**: A site for my home projects, formalizing my thoughts, and documentation of my work.
