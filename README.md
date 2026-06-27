@@ -231,8 +231,10 @@ content/               # Markdown
   posts/               #   blog posts (+ _index.md section)
   errors/              #   one stub per HTTP error code (403, 500, …)
 bios/                  # shared author bios (plain Markdown, no front matter)
+assets/                # source images (e.g. lotus.png master) — not served
 rfps.toml              # generated RFP citation map (scripts/rfp.py)
 scripts/rfp.py         # assign / sync / check RFP numbers
+scripts/gen-favicons.sh # regenerate favicons from assets/lotus.png
 templates/             # Tera templates
   base.html            #   shell: masthead, nav, theme toggle, footer
   index.html           #   home
