@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block title %}{{ page.extra.code }} {{ page.extra.name }} &middot; {{ config.title }}{% endblock title %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock extra_head %}
+
+{% block content %}
+  {{ macros::error_block(
+       code=page.extra.code,
+       name=page.extra.name,
+       blurb=page.extra.blurb,
+       rfc=page.extra.rfc | default(value=""),
+       section=page.extra.section | default(value="")) }}
+{% endblock content %}

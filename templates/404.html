@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block title %}404 Not Found &middot; {{ config.title }}{% endblock title %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock extra_head %}
+
+{% block content %}
+  {{ macros::error_block(
+       code="404",
+       name="Not Found",
+       blurb="The requested resource could not be found. It may have moved, been retired, or never existed.",
+       rfc="9110",
+       section="15.5.5") }}
+{% endblock content %}
