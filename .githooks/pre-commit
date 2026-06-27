@@ -1,0 +1,24 @@
+#!/bin/sh
+# Keep the RFP citation map (rfps.toml) in sync with post front matter, then
+# validate RFP numbering before allowing the commit.
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "pre-commit: python3 not found; skipping RFP checks." >&2
+  exit 0
+fi
+
+# Regenerate the citation map and stage it so it always matches front matter.
+python3 scripts/rfp.py sync >/dev/null
+git add rfps.toml
+
+# Block the commit if numbering is inconsistent (duplicates, missing numbers).
+if ! python3 scripts/rfp.py check; then
+  echo "pre-commit: RFP check failed — commit aborted." >&2
+  exit 1
+fi

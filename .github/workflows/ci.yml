@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rfp:
+    name: Validate RFP numbering
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python3 scripts/rfp.py check
+
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    env:
+      ZOLA_VERSION: "0.22.1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Zola
+        run: |
+          curl -fsSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz
+          sudo install -m 0755 zola /usr/local/bin/zola
+          zola --version
+      # `zola build` fails on broken internal (@/) links, bad get_url paths, and
+      # template errors, so it doubles as integrity validation. External link
+      # checking (zola check) is intentionally omitted to avoid flaky CI.
+      - run: zola build
