@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Authors &middot; {{ config.title }}{% endblock title %}
+
+{% block content %}
+  <h1 class="doc-title">Authors</h1>
+  {% if terms %}
+  <ul class="post-list">
+    {%- for term in terms | sort(attribute="name") %}
+    {%- set info = config.extra.authors | get(key=term.name, default="") %}
+    <li>
+      <time>{{ term.pages | length }} post{{ term.pages | length | pluralize }}</time>
+      <a href="{{ term.permalink | safe }}">{{ term.name }}</a>
+      {%- if info and info.affiliation %}<span style="color:var(--muted)">&mdash; {{ info.affiliation }}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  {% else %}
+  <p style="color:var(--muted)">No authors yet.</p>
+  {% endif %}
+{% endblock content %}

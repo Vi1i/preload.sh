@@ -1,0 +1,4 @@
+{#- Include a shared author bio: {{ bio(name="loboyle") }}.
+    Reads bios/<name>.md (plain Markdown, no front matter) so the same prose
+    can appear in a post and on the author page from a single source. -#}
+{{ load_data(path="bios/" ~ name ~ ".md", format="plain") | markdown(inline=false) | safe }}

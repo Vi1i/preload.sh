@@ -1,13 +1,9 @@
----
-title: "Home"
-date: 2022-12-05T21:14:01-06:00
-draft: false
----
++++
+title = "Home"
+description = "A blog to help motivate the authors and document what we have done."
++++
 
-Welcome to **preload.sh**: A site for my home projects, formalizing my thoughts, and documentation of my work.
-I hope to cover some of my home infrastructures, code review on old projects, some development projects, and might brush into some tech-related politics.
+Welcome to **preload.sh** — a site for home projects, formalization of thoughts, and documentation of work.
+Expect to read about home infrastructure, code reviews of old projects, development projects, and the occasional brush with tech-related politics.
 
-For more in-depth of what you might find here, I would recommend checking out "*[Hello World!](/hello-world/)"*.
-This post will go into more depth on my interests and plans here.
-
-In the future, when/if I generate more content, I plan on adding in some of my favorite posts or what I consider the most useful.
+For a fuller picture of what you might find here, start with {{ rfp(n=1) }} — it goes into more depth on interests and plans.

@@ -24,9 +24,11 @@ bin-release/
 *.ipa
 *.apk
 
-# Hugo
+# Zola build output
 public/
-.hugo_build.lock
+
+# Generated syntax-highlight stylesheet (unused — token colours live in style.css)
+static/giallo*.css
 
 # Python
 .venv

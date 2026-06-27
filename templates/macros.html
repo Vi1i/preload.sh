@@ -1,0 +1,41 @@
+{# RFC-style two-column document header block.
+   `number` is the Request-for-Posts number (omit on non-post pages).
+   `updates` / `obsoletes` are lists of content paths (e.g. "posts/foo.md");
+   each referenced post's own extra.number is used as the displayed RFP. #}
+{% macro doc_header(category, date, updates, obsoletes, authors, number="") %}
+<div class="rfc-header">
+  <div class="left"><b>preload.sh</b>
+{% if number %}Request for Posts: {{ number }}{% else %}Request for Posts{% endif %}
+Category: {{ category | default(value="Informational") }}{% for p in updates %}{% set tp = get_page(path=p) %}
+Updates: <a href="{{ tp.permalink | safe }}" title="{{ tp.title }}">{{ tp.extra.number }}</a>{% endfor %}{% for p in obsoletes %}{% set tp = get_page(path=p) %}
+Obsoletes: <a href="{{ tp.permalink | safe }}" title="{{ tp.title }}">{{ tp.extra.number }}</a>{% endfor %}</div>
+  <div class="right">{% for a in authors %}{% set info = config.extra.authors | get(key=a, default="") %}<a href="{{ get_taxonomy_url(kind='authors', name=a) | safe }}">{{ a }}</a>
+{% if info and info.affiliation %}{{ info.affiliation }}{% else %}{{ config.extra.affiliation }}{% endif %}
+{% endfor %}{{ date | default(value="") }}</div>
+</div>
+{% endmacro doc_header %}
+
+{# Tag chip list. #}
+{% macro tag_list(tags) %}
+{% if tags %}
+<div class="tags">
+  {%- for tag in tags %}
+  <a href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+  {%- endfor %}
+</div>
+{% endif %}
+{% endmacro tag_list %}
+
+{# RFC-styled HTTP error block. `rfc`/`section` cite the spec that defines the
+   status code (e.g. RFC 9110, §15.5.5 for 404); omit to skip the citation. #}
+{% macro error_block(code, name, blurb, rfc="", section="") %}
+<div class="error">
+  <div class="error-code">{{ code }}</div>
+  <h1 class="error-name">{{ name }}</h1>
+  <p class="error-blurb">{{ blurb }}</p>
+  {%- if rfc %}
+  <p class="error-rfc">Status {{ code }} is defined in <a href="https://www.rfc-editor.org/rfc/rfc{{ rfc }}#section-{{ section }}">RFC&nbsp;{{ rfc }}, §{{ section }}</a>.</p>
+  {%- endif %}
+  <p class="error-actions"><a href="{{ get_url(path='/') | safe }}">Return home</a> &middot; <a href="{{ get_url(path='/posts/') | safe }}">All posts</a></p>
+</div>
+{% endmacro error_block %}

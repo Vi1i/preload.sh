@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block title %}{{ page.title }} &middot; {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block doc_header %}
+  {% set category = page.taxonomies.tags.0 | default(value="Informational") %}
+  {% set authors = page.taxonomies.authors | default(value=[]) %}
+  {% if authors | length == 0 %}{% set_global authors = [config.extra.default_author] %}{% endif %}
+  {{ macros::doc_header(
+       category=category,
+       date=page.date | default(value=""),
+       number=page.extra.number | default(value=""),
+       updates=page.extra.updates | default(value=[]),
+       obsoletes=page.extra.obsoletes | default(value=[]),
+       authors=authors) }}
+{% endblock doc_header %}
+
+{% block content %}
+  <h1 class="doc-title">{{ page.title }}</h1>
+  {% if page.date %}<p class="doc-subtitle">{{ page.date | date(format='%d %b %Y') }}{% if page.extra.updated %} &middot; updated {{ page.extra.updated | date(format='%d %b %Y') }}{% endif %}</p>{% endif %}
+
+  {% if page.toc and page.toc | length > 1 %}
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      {%- for h2 in page.toc %}
+      <li><a href="#{{ h2.id }}">{{ h2.title }}</a>
+        {%- if h2.children %}
+        <ol>
+          {%- for h3 in h2.children %}
+          <li><a href="#{{ h3.id }}">{{ h3.title }}</a></li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  <article class="doc-content">
+    {{ page.content | safe }}
+  </article>
+
+  {% if page.taxonomies.tags %}{{ macros::tag_list(tags=page.taxonomies.tags) }}{% endif %}
+
+  <nav class="post-nav" aria-label="Adjacent posts">
+    <span>{% if page.lower %}<a href="{{ page.lower.permalink | safe }}">&larr; {{ page.lower.title }}</a>{% endif %}</span>
+    <span>{% if page.higher %}<a href="{{ page.higher.permalink | safe }}">{{ page.higher.title }} &rarr;</a>{% endif %}</span>
+  </nav>
+{% endblock content %}

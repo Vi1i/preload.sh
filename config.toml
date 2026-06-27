@@ -1,0 +1,52 @@
+# https://www.getzola.org/documentation/getting-started/configuration/
+base_url = "https://preload.sh"
+title = "preload.sh"
+description = "A blog to help motivate myself and document what I have done."
+default_language = "en"
+author = "L. O'Boyle II"
+
+compile_sass = false
+minify_html = false
+build_search_index = false
+
+generate_feeds = true
+# Both formats so any reader is happy: Atom (modern) and RSS 2.0.
+feed_filenames = ["atom.xml", "rss.xml"]
+
+taxonomies = [
+  { name = "tags", feed = true },
+  { name = "authors", feed = true },
+]
+
+[markdown]
+smart_punctuation = false
+insert_anchor_links = "heading"
+
+# Syntax highlighting via CSS classes (not inline styles) so it can adapt to
+# the light/dark toggle. Zola emits the class stylesheets at build time.
+[markdown.highlighting]
+style = "class"
+theme = "github-light"
+
+[extra]
+author = "L. O'Boyle II"
+default_author = "L. O'Boyle II"
+affiliation = "Independent"
+copyright_year = "2022–2026"
+nav = [
+  { name = "Home", url = "/" },
+  { name = "Posts", url = "/posts/" },
+  { name = "Tags", url = "/tags/" },
+  { name = "Authors", url = "/authors/" },
+  { name = "About", url = "/about/" },
+]
+
+# Per-author metadata. Keys must match the names used in a post's
+# [taxonomies] authors = [...]. Authors not listed here fall back to the
+# default affiliation above.
+[extra.authors."L. O'Boyle II"]
+affiliation = "Independent"
+bio = "loboyle"   # -> bios/loboyle.md, shared with the {{ bio(name="loboyle") }} shortcode
+
+# The {{ rfp(n=N) }} citation map lives in the generated rfps.toml (number ->
+# post path), kept in sync from post front matter by scripts/rfp.py.

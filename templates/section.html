@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} &middot; {{ config.title }}{% endblock title %}
+
+{% block content %}
+  <h1 class="doc-title">{{ section.title }}</h1>
+  {% if section.content %}<div class="doc-content">{{ section.content | safe }}</div>{% endif %}
+
+  {% if section.pages %}
+  <ul class="post-list">
+    {%- for page in section.pages %}
+    <li>
+      <time datetime="{{ page.date }}">{{ page.date | date(format='%Y-%m-%d') }}</time>
+      <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {% else %}
+  <p style="color:var(--muted)">No posts yet.</p>
+  {% endif %}
+{% endblock content %}

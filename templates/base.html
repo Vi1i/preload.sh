@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="{{ lang | default(value=config.default_language) }}" data-theme>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <meta name="author" content="{{ config.extra.author }}">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  {%- if config.generate_feeds %}
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} (Atom)" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }} (RSS)" href="{{ get_url(path='rss.xml', trailing_slash=false) | safe }}">
+  {%- endif %}
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) | safe }}">
+
+  {% block extra_head %}{% endblock extra_head %}
+
+  <script>
+    /* Set the theme before paint to avoid a flash of the wrong colours. */
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+
+    <header class="masthead">
+      {% block doc_header %}
+      <div class="rfc-header">
+        <div class="left"><b>preload.sh</b>
+Request for Posts
+Category: Weblog</div>
+        <div class="right">{{ config.extra.author }}
+{{ config.extra.affiliation }}
+{{ now() | date(format='%Y-%m') }}</div>
+      </div>
+      {% endblock doc_header %}
+
+      <nav class="site" aria-label="Primary">
+        {%- set cur = current_path | default(value="") %}
+        {%- for item in config.extra.nav %}
+        <a href="{{ item.url | safe }}"{% if cur == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a>
+        {%- endfor %}
+        <span class="spacer"></span>
+        <button class="theme" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">theme</button>
+      </nav>
+    </header>
+
+    <hr class="band">
+
+    <main id="main">
+      {% block content %}{% endblock content %}
+    </main>
+
+    <hr class="band">
+
+    <footer class="site">
+      <span>&copy; {{ config.extra.copyright_year }} {{ config.extra.author }}</span>
+      <span>[ feed: <a href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}">atom</a> &middot; <a href="{{ get_url(path='rss.xml', trailing_slash=false) | safe }}">rss</a> &middot; built with zola ]</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      function sync() {
+        var cur = document.documentElement.getAttribute("data-theme");
+        btn.setAttribute("aria-pressed", cur === "dark");
+        btn.textContent = cur === "dark" ? "theme: dark" : "theme: light";
+      }
+      sync();
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        var next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>

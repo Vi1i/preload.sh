@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }}{% endblock title %}
+
+{% block content %}
+  <section class="doc-content">
+    {{ section.content | safe }}
+  </section>
+
+  {% set posts_section = get_section(path="posts/_index.md") %}
+  {% if posts_section.pages %}
+  <h2 style="font-size:1rem;margin-top:2.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">Recent posts</h2>
+  <ul class="post-list">
+    {%- for page in posts_section.pages | slice(end=8) %}
+    <li>
+      <time datetime="{{ page.date }}">{{ page.date | date(format='%Y-%m-%d') }}</time>
+      <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p><a href="{{ get_url(path='/posts/') | safe }}">All posts &rarr;</a></p>
+  {% endif %}
+{% endblock content %}

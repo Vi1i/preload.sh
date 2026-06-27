@@ -1,0 +1,4 @@
+<div class="note">
+  <span class="label">{{ label | default(value="Note") }}</span>
+  {{ body | markdown(inline=false) | safe }}
+</div>
