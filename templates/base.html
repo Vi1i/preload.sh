@@ -7,6 +7,43 @@
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <meta name="author" content="{{ config.extra.author }}">
 
+  {# --- Open Graph (how links unfurl when shared) --- #}
+  {%- set_global og_title = config.title %}
+  {%- set_global og_description = config.description %}
+  {%- set_global og_type = "website" %}
+  {%- set_global og_url = config.base_url %}
+  {%- set_global og_image = "og-image.png" %}
+  {%- if page is defined %}
+    {%- set_global og_title = page.title %}
+    {%- set_global og_description = page.description | default(value=config.description) %}
+    {%- set_global og_url = page.permalink %}
+    {%- set_global og_type = "article" %}
+    {%- if page.extra.image | default(value="") %}{% set_global og_image = page.extra.image %}{% endif %}
+  {%- elif section is defined %}
+    {%- if section.relative_path == "_index.md" %}
+      {%- set_global og_title = config.title %}
+    {%- else %}
+      {%- set_global og_title = section.title | default(value=config.title) %}
+    {%- endif %}
+    {%- set_global og_description = section.description | default(value=config.description) %}
+    {%- set_global og_url = section.permalink %}
+  {%- elif term is defined %}
+    {%- set_global og_title = "#" ~ term.name %}
+    {%- set_global og_url = term.permalink %}
+  {%- endif %}
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:type" content="{{ og_type }}">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ og_description }}">
+  <meta property="og:url" content="{{ og_url | safe }}">
+  <meta property="og:image" content="{{ get_url(path=og_image) | safe }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ config.title }} — lotus mark">
+  {%- if page is defined and page.date %}
+  <meta property="article:published_time" content="{{ page.date }}">
+  {%- endif %}
+
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">

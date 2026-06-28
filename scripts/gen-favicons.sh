@@ -1,6 +1,6 @@
 #!/bin/sh
-# Regenerate the site's favicons from the master image into static/.
-# Requires ImageMagick (`magick`).
+# Regenerate the site's favicons and the Open Graph social card from the master
+# image into static/. Requires ImageMagick (`magick`).
 #
 #   scripts/gen-favicons.sh
 #
@@ -32,4 +32,8 @@ magick "$SQUARE" -strip -resize 192x192 "$OUT/android-chrome-192x192.png"
 magick "$SQUARE" -strip -resize 512x512 "$OUT/android-chrome-512x512.png"
 magick "$SQUARE" -strip -define icon:auto-resize=48,32,16 "$OUT/favicon.ico"
 
-echo "Favicons regenerated in $OUT/ from $SRC"
+# Open Graph social card (1200x630): lotus centred on a black canvas.
+magick "$SQUARE" -strip -resize 560x560 -background black -gravity center \
+  -extent 1200x630 "$OUT/og-image.png"
+
+echo "Favicons + og-image regenerated in $OUT/ from $SRC"
