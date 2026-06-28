@@ -22,6 +22,30 @@ zola serve            # live-reloading dev server at http://127.0.0.1:1111
 zola build            # renders the site into ./public
 ```
 
+## Deployment
+
+Deployment is automated but gated. On a merge into `main`,
+`.github/workflows/deploy.yml`:
+
+1. **Builds** the site automatically.
+2. **Waits for approval** — the deploy job targets the `production`
+   environment, which has a required reviewer, so it pauses until you click
+   *Review deployments → Approve* in the Actions tab.
+3. **Publishes** the built `public/` to the `gh-pages` branch, which GitHub
+   Pages serves. `static/CNAME` keeps the site on the `preload.sh` custom
+   domain.
+
+One-time setup in the repo (Settings):
+
+- **Environments → New environment** named `production`, add yourself under
+  *Required reviewers* (this is the "approve" button).
+- **Pages → Build and deployment → Source: Deploy from a branch →
+  `gh-pages` / `root`** (set this after the first successful deploy creates the
+  branch).
+- **Pages → Custom domain →** `preload.sh`, and point DNS at GitHub Pages. To
+  use the default `*.github.io` URL instead, delete `static/CNAME` and set
+  `base_url` to `https://<user>.github.io/<repo>`.
+
 ## Writing posts
 
 Posts live in `content/posts/` as Markdown with TOML front matter:
