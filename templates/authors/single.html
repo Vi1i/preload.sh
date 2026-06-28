@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ term.name }} &middot; {{ config.title }}{% endblock title %}
+
+{% block content %}
+  {% set info = config.extra.authors | get(key=term.name, default="") %}
+  <h1 class="doc-title">{{ term.name }}</h1>
+  <p class="doc-subtitle">
+    {%- if info and info.affiliation %}{{ info.affiliation }} &middot; {% endif -%}
+    {{ term.pages | length }} post{{ term.pages | length | pluralize }}
+    {%- if info and info.url %} &middot; <a href="{{ info.url | safe }}">profile</a>{% endif -%}
+  </p>
+
+  {% if info and info.bio %}
+  <div class="doc-content">{{ load_data(path="bios/" ~ info.bio ~ ".md", format="plain") | markdown(inline=false) | safe }}</div>
+  {% endif %}
+
+  <h2 style="font-size:1rem;margin-top:2.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">Posts</h2>
+  <ul class="post-list">
+    {%- for page in term.pages %}
+    <li>
+      <time datetime="{{ page.date }}">{{ page.date | date(format='%Y-%m-%d') }}</time>
+      <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p><a href="{{ get_url(path='/authors/') | safe }}">&larr; All authors</a></p>
+{% endblock content %}

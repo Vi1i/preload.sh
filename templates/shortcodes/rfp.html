@@ -1,0 +1,7 @@
+{#- Cite a post by its Request-for-Posts number: {{ rfp(n=1) }} -> a link
+    reading "RFP 1". Numbers map to post paths in rfps.toml (generated from
+    post front matter by scripts/rfp.py); get_url validates the target at
+    build time. Falls back to plain text if a number is not mapped. -#}
+{%- set rfps = load_data(path="rfps.toml", format="toml") -%}
+{%- set path = rfps | get(key="" ~ n, default="") -%}
+{%- if path -%}<a href="{{ get_url(path='@/' ~ path) | safe }}" class="rfp-ref">RFP&nbsp;{{ n }}</a>{%- else -%}RFP&nbsp;{{ n }}{%- endif -%}
