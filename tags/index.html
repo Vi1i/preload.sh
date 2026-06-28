@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tags &middot; preload.sh</title>
+  <meta name="description" content="A blog to help motivate myself and document what I have done.">
+  <meta name="author" content="L. O&#x27;Boyle II">
+
+  
+  <meta property="og:site_name" content="preload.sh">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="preload.sh">
+  <meta property="og:description" content="A blog to help motivate myself and document what I have done.">
+  <meta property="og:url" content="https://preload.sh">
+  <meta property="og:image" content="https://preload.sh/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="preload.sh — lotus mark">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="preload.sh (Atom)" href="https://preload.sh/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="preload.sh (RSS)" href="https://preload.sh/rss.xml">
+  <link rel="stylesheet" href="https://preload.sh/style.css?h=3724dbba12040fadb11e">
+
+  
+
+  <script>
+    /* Set the theme before paint to avoid a flash of the wrong colours. */
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+
+    <header class="masthead">
+      
+      <div class="rfc-header">
+        <div class="left"><b>preload.sh</b>
+Request for Posts
+Category: Weblog</div>
+        <div class="right">L. O&#x27;Boyle II
+Independent
+2026-06</div>
+      </div>
+      
+
+      <nav class="site" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/posts/">Posts</a>
+        <a href="/tags/" aria-current="page">Tags</a>
+        <a href="/authors/">Authors</a>
+        <a href="/about/">About</a>
+        <span class="spacer"></span>
+        <button class="theme" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">theme</button>
+      </nav>
+    </header>
+
+    <hr class="band">
+
+    <main id="main">
+      
+  <h1 class="doc-title">Tags</h1>
+  
+  <div class="tags" style="margin-top:2rem">
+    <a href="https://preload.sh/tags/hello-world/">#hello-world (1)</a>
+    <a href="https://preload.sh/tags/meta/">#meta (1)</a>
+  </div>
+  
+
+    </main>
+
+    <hr class="band">
+
+    <footer class="site">
+      <span>&copy; 2022–2026 L. O&#x27;Boyle II</span>
+      <span>[ feed: <a href="https://preload.sh/atom.xml">atom</a> &middot; <a href="https://preload.sh/rss.xml">rss</a> &middot; built with zola ]</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      function sync() {
+        var cur = document.documentElement.getAttribute("data-theme");
+        btn.setAttribute("aria-pressed", cur === "dark");
+        btn.textContent = cur === "dark" ? "theme: dark" : "theme: light";
+      }
+      sync();
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        var next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>

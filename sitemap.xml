@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://preload.sh/</loc>
+    </url>
+    <url>
+        <loc>https://preload.sh/about/</loc>
+    </url>
+    <url>
+        <loc>https://preload.sh/authors/</loc>
+    </url>
+    <url>
+        <loc>https://preload.sh/authors/l-o-boyle-ii/</loc>
+    </url>
+    <url>
+        <loc>https://preload.sh/posts/</loc>
+    </url>
+    <url>
+        <loc>https://preload.sh/posts/hello-world/</loc>
+        <lastmod>2026-06-27</lastmod>
+    </url>
+    <url>
+        <loc>https://preload.sh/tags/</loc>
+    </url>
+    <url>
+        <loc>https://preload.sh/tags/hello-world/</loc>
+    </url>
+    <url>
+        <loc>https://preload.sh/tags/meta/</loc>
+    </url>
+</urlset>

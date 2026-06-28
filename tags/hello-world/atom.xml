@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>preload.sh - hello-world</title>
+    <subtitle>A blog to help motivate myself and document what I have done.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://preload.sh/tags/hello-world/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://preload.sh"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-06-27T00:00:00+00:00</updated>
+    <id>https://preload.sh/tags/hello-world/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Hello World!</title>
+        <published>2026-06-27T00:00:00+00:00</published>
+        <updated>2026-06-27T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              L. O&#x27;Boyle II
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://preload.sh/posts/hello-world/"/>
+        <id>https://preload.sh/posts/hello-world/</id>
+        
+        <content type="html" xml:base="https://preload.sh/posts/hello-world/">&lt;h2 id=&quot;about-lawrence&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#about-lawrence&quot; aria-label=&quot;Anchor link for: about-lawrence&quot;&gt;About Lawrence&lt;&#x2F;a&gt;&lt;&#x2F;h2&gt;
+
+&lt;p&gt;A brief summary: I grew up in a remote, rural area of the United States.
+I still had dial-up as late as 2012, which is when I moved out and started college.&lt;&#x2F;p&gt;
+&lt;p&gt;I studied Computer Science, ran a few clubs, and captained a collegiate blue&#x2F;red team for a couple of years.
+During that time I landed my first development job as a Web Developer at a small company doing PHP with Laravel, then moved on to an internship as a Software Developer.
+In my third year I took a Systems Administrator role at the university; the benefits paid for the rest of my undergraduate and graduate degrees.
+After my partner and I finished our respective graduate degrees, they found work in the Chicago area and I followed.
+I worked at a financial institution as a Linux Systems Engineer for about a year, then switched teams to a Software Engineer position on network-capture software, now I am the Team Lead of the the Network Capture Services team.
+My primary development is in C++.&lt;&#x2F;p&gt;
+&lt;p&gt;Outside of work I spend my time reading, building terrain scenes, doing useless development, spending money on a home lab, playing video games, community mentorship, and fostering.&lt;&#x2F;p&gt;
+
+&lt;h2 id=&quot;the-reason-behind-the-blog&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-reason-behind-the-blog&quot; aria-label=&quot;Anchor link for: the-reason-behind-the-blog&quot;&gt;The Reason Behind the Blog&lt;&#x2F;a&gt;&lt;&#x2F;h2&gt;
+&lt;p&gt;The quick answer: a mentor recommended it as a way to document and sharpen my skills after leaving academia.
+The longer answer is more convoluted.&lt;&#x2F;p&gt;
+&lt;p&gt;Documentation is the main reason, but not the whole picture.
+Keeping a record will help me remember what I have done, making it easier to return to projects later.
+When I reflect on past work it is rarely the current state I care about — it is the decisions that led there, and my current workflow does not capture much of that.&lt;&#x2F;p&gt;
+&lt;p&gt;Keeping it public forces me to re-evaluate how I write things up, and invites the public shaming that comes with a blog full of large gaps.
+It may also help the next person who finds a forum post or Stack Overflow question answered only by some desperate, lonely soul.
+Obligatory &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;xkcd.com&#x2F;979&#x2F;&quot;&gt;XKCD&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;div class=&quot;note&quot;&gt;
+  &lt;span class=&quot;label&quot;&gt;Warning&lt;&#x2F;span&gt;
+  &lt;p&gt;I am not the end-all-be-all on best practices about anything.&lt;&#x2F;p&gt;
+
+&lt;&#x2F;div&gt;
+&lt;h2 id=&quot;topics&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#topics&quot; aria-label=&quot;Anchor link for: topics&quot;&gt;Topics&lt;&#x2F;a&gt;&lt;&#x2F;h2&gt;
+&lt;p&gt;I will cover &lt;em&gt;technology&lt;&#x2F;em&gt; with an emphasis on &lt;em&gt;development&lt;&#x2F;em&gt;, &lt;em&gt;security&lt;&#x2F;em&gt;, and whatever else catches my attention.
+I will do my best to cite sources and provide accurate information, because misinformation is non-trivial and anger-provoking.&lt;&#x2F;p&gt;
+&lt;div class=&quot;note&quot;&gt;
+  &lt;span class=&quot;label&quot;&gt;Warning&lt;&#x2F;span&gt;
+  &lt;p&gt;If anyone finds a mistake, please email me so I can investigate.&lt;&#x2F;p&gt;
+
+&lt;&#x2F;div&gt;
+&lt;h3 id=&quot;things-i-want-to-cover&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#things-i-want-to-cover&quot; aria-label=&quot;Anchor link for: things-i-want-to-cover&quot;&gt;Things I Want to Cover&lt;&#x2F;a&gt;&lt;&#x2F;h3&gt;
+&lt;p&gt;When I say tech, I mean software libraries and tools, operating systems, security, and the theory underneath.
+Much of my focus is lower-level and I intend to keep pushing that way.
+So expect:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Development projects — networking, HPC, distributed systems, OS development, simulations&lt;&#x2F;li&gt;
+&lt;li&gt;Cybersecurity — networking, binary analysis, malware&lt;&#x2F;li&gt;
+&lt;li&gt;Politics in technology — privacy, the digital divide, social exclusion, bots&lt;&#x2F;li&gt;
+&lt;li&gt;Code review — past personal projects and current ones&lt;&#x2F;li&gt;
+&lt;li&gt;My home infrastructure — what I have, why, and how to replicate it&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;h3 id=&quot;things-i-do-not-want-to-cover&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#things-i-do-not-want-to-cover&quot; aria-label=&quot;Anchor link for: things-i-do-not-want-to-cover&quot;&gt;Things I Do Not Want to Cover&lt;&#x2F;a&gt;&lt;&#x2F;h3&gt;
+&lt;p&gt;To be honest, I detest frontend development.
+The UX-design side is impressive, but it holds no interest for me, and past work on web stacks dried up my wonder for it.
+I do not follow new consumer devices unless I am shopping for one, so do not expect hardware releases.
+I am also unlikely to touch much Windows — I mostly live on Unix and Unix like systems.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-current-plan&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-current-plan&quot; aria-label=&quot;Anchor link for: the-current-plan&quot;&gt;The Current Plan&lt;&#x2F;a&gt;&lt;&#x2F;h2&gt;
+&lt;p&gt;A possible set of next topics to get me going:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;del&gt;Introduce myself and cover what this blog is about.&lt;&#x2F;del&gt;&lt;&#x2F;li&gt;
+&lt;li&gt;Posts on my home infrastructure&lt;&#x2F;li&gt;
+&lt;li&gt;CMake&lt;&#x2F;li&gt;
+&lt;li&gt;C++ and the baggage that comes with it&lt;&#x2F;li&gt;
+&lt;li&gt;An RF replay system for my awning&lt;&#x2F;li&gt;
+&lt;li&gt;Game Boy emulator code review and revamp&lt;&#x2F;li&gt;
+&lt;li&gt;DDoS amplification code review and revamp&lt;&#x2F;li&gt;
+&lt;li&gt;Terrain generation code review and revamp&lt;&#x2F;li&gt;
+&lt;li&gt;Determining (and programmatically determining) community manipulation&#x2F;propaganda&lt;&#x2F;li&gt;
+&lt;li&gt;A few ML reviews&lt;&#x2F;li&gt;
+&lt;li&gt;An FAQ for any emails&#x2F;questions I get&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;h3 id=&quot;what-language-s-and-tool-s-to-expect&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#what-language-s-and-tool-s-to-expect&quot; aria-label=&quot;Anchor link for: what-language-s-and-tool-s-to-expect&quot;&gt;What Language(s) and Tool(s) to Expect&lt;&#x2F;a&gt;&lt;&#x2F;h3&gt;
+&lt;p&gt;Expect C++, Rust, Python, C, ASM, and Bash.
+I use Unix-like systems for ~99% of my work — currently an Apple MacBook (M2) and&#x2F;or some Ubuntu LTS.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;final-note&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#final-note&quot; aria-label=&quot;Anchor link for: final-note&quot;&gt;Final Note&lt;&#x2F;a&gt;&lt;&#x2F;h2&gt;
+&lt;p&gt;As of writing (2026-06-27) I have no plans to add ads or monetise this.
+That is not the purpose of the site, nor do I approve of tracking or selling people&#x27;s information.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+</feed>
