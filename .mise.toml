@@ -1,0 +1,33 @@
+# Dev toolchain for preload.sh. `mise install` provisions every tool below;
+# the Python venv is created and auto-activated on `cd` into the repo.
+#
+#   mise install      # zola, watchexec, d2, python, uv (+ create .venv)
+#   mise run setup    # install matplotlib into the venv
+#   mise run dev      # zola serve + auto-regenerating diagram watcher
+
+[tools]
+zola = "0.22.1"        # keep in sync with .github/workflows/*.yml
+d2 = "latest"          # node/edge diagram renderer (single Go binary)
+watchexec = "latest"   # file watcher driving the dev loop
+python = "3.12"
+uv = "latest"          # fast installer used by `mise run setup`
+
+[env]
+# mise uses uv to create the venv and adds it to PATH for every command/task.
+_.python.venv = { path = ".venv", create = true }
+
+[tasks.setup]
+description = "Install Python deps (matplotlib) into the venv"
+run = "uv pip install -r requirements.txt"
+
+[tasks.gen]
+description = "Render all diagram/chart sources to static/diagrams/*.svg"
+run = "./scripts/gen-diagrams.sh"
+
+[tasks.gen-check]
+description = "Fail if committed SVGs are stale vs their sources (CI guard)"
+run = "./scripts/gen-diagrams.sh check"
+
+[tasks.dev]
+description = "Live dev: zola serve + auto-regenerate diagrams on save"
+run = "./scripts/dev.sh"

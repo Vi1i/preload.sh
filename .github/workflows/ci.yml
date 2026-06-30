@@ -20,6 +20,18 @@ jobs:
           python-version: "3.x"
       - run: python3 scripts/rfp.py check
 
+  diagrams:
+    name: Validate diagram SVGs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # mise installs the toolchain pinned in .mise.toml (d2, python, uv, …)
+      # and creates the venv, so local and CI render diagrams identically.
+      - uses: jdx/mise-action@v2
+      - run: mise run setup
+      # Fails if a committed static/diagrams/*.svg is stale vs its source.
+      - run: mise run gen-check
+
   build:
     name: Build site
     runs-on: ubuntu-latest
