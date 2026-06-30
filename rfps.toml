@@ -3,4 +3,3 @@
 # Regenerate with: scripts/rfp.py sync
 
 1 = "posts/hello-world.md"
-2 = "posts/cmake-or-break.md"
