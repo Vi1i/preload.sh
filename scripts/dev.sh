@@ -26,5 +26,6 @@ zola serve &
 ZOLA_PID=$!
 trap 'kill "$ZOLA_PID" 2>/dev/null || true' EXIT INT TERM
 
-# Re-render on every change under assets/diagrams/ (foreground).
-watchexec --watch assets/diagrams --debounce 200ms -- ./scripts/gen-diagrams.sh
+# Re-render on every change under assets/diagrams/ (foreground). --postpone skips
+# the run-on-startup since we already rendered once above.
+watchexec --postpone --watch assets/diagrams --debounce 200ms -- ./scripts/gen-diagrams.sh
