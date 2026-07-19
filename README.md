@@ -6,15 +6,29 @@ with ligatures), light/dark mode, and an appearance reminiscent of RFC pages.
 
 ## Requirements
 
-- [Zola](https://www.getzola.org/) (`brew install zola`)
+- [Zola](https://www.getzola.org/) (`brew install zola`) — builds the whole site.
 
-No Node, no npm — Zola is a single static binary.
+No Node, no npm; Zola is a single static binary and the published site is fully static.
+
+Editing the diagrams/charts (see [Diagrams and charts](#diagrams-and-charts)) needs a small
+extra toolchain — [D2](https://d2lang.com), matplotlib, and a file watcher — managed with
+[mise](https://mise.jdx.dev) so local and CI render identically:
+
+```bash
+brew install mise        # then add `mise activate zsh` to your shell rc
+mise install             # zola, d2, watchexec, python, uv (pinned in .mise.toml)
+mise run setup           # matplotlib, into the mise-managed .venv
+```
 
 ## Develop
 
 ```bash
 zola serve            # live-reloading dev server at http://127.0.0.1:1111
+mise run dev          # same, plus auto-re-rendering diagrams on save (see below)
 ```
+
+Use plain `zola serve` for prose and template work; use `mise run dev` when editing diagram
+or chart sources so saved changes re-render and live-reload automatically.
 
 ## Build
 
@@ -97,6 +111,33 @@ Updates: 1
 in sync by hand. RFP numbers are assigned and validated by tooling — see
 [Managing RFP numbers](#managing-rfp-numbers).
 
+### Diagrams and charts
+
+Diagrams and charts are rendered to static SVGs at author time (no client-side JS) and
+embedded with the `figure` shortcode. Sources live in `assets/diagrams/`:
+
+- `*.d2` — node/edge diagrams ([D2](https://d2lang.com)).
+- `*.py` — data charts (matplotlib); each script writes its own `static/diagrams/<name>.svg`.
+
+```bash
+mise run gen          # render every source -> static/diagrams/*.svg
+mise run dev          # render + watch + zola serve (auto-reload on save)
+```
+
+Embed the result by its filename stem (no `.svg`):
+
+```markdown
+{{ figure(src="cmake-pipeline",
+          caption="The configure → generate → build flow.",
+          alt="CMake pipeline from source tree to built binaries") }}
+```
+
+The SVG is inlined, so it scales and follows the light/dark theme; `caption`/`alt`/`label`
+are optional. Author SVGs with a transparent background and theme-neutral colours so they
+read in both modes (D2: `style.fill: transparent`; matplotlib: `savefig(..., transparent=True)`).
+**Commit both** the `assets/diagrams/` source and the generated `static/diagrams/*.svg` —
+CI (`mise run gen-check`) fails if they drift out of sync.
+
 ### Linking to a post from prose
 
 Two ways to reference another post inside Markdown:
@@ -142,8 +183,8 @@ Two safety nets keep this honest:
   git config core.hooksPath .githooks
   ```
 
-- **CI** — `.github/workflows/ci.yml` runs `scripts/rfp.py check` and a full
-  `zola build` on every PR into `main`.
+- **CI** — `.github/workflows/ci.yml` runs `scripts/rfp.py check`, a full
+  `zola build`, and `mise run gen-check` (diagrams in sync) on every PR into `main`.
 
 ## Authors
 
@@ -263,10 +304,15 @@ content/               # Markdown
   posts/               #   blog posts (+ _index.md section)
   errors/              #   one stub per HTTP error code (403, 500, …)
 bios/                  # shared author bios (plain Markdown, no front matter)
-assets/                # source images (e.g. lotus.png master) — not served
+assets/                # source images (lotus.png) — not served
+  diagrams/            #   diagram/chart sources (*.d2, *.py) -> static/diagrams/
 rfps.toml              # generated RFP citation map (scripts/rfp.py)
+.mise.toml             # dev toolchain (zola, d2, watchexec, python, uv) + tasks
+requirements.txt       # python deps for charts (matplotlib)
 scripts/rfp.py         # assign / sync / check RFP numbers
 scripts/gen-favicons.sh # regenerate favicons from assets/lotus.png
+scripts/gen-diagrams.sh # render assets/diagrams/* -> static/diagrams/*.svg
+scripts/dev.sh         # zola serve + diagram watcher (mise run dev)
 templates/             # Tera templates
   base.html            #   shell: masthead, nav, theme toggle, footer
   index.html           #   home
@@ -278,10 +324,11 @@ templates/             # Tera templates
   authors/*.html       #   authors index + per-author pages
   taxonomy_*.html      #   tag index / per-tag pages
   macros.html          #   RFC header, tag chips, error block
-  shortcodes/          #   note, rfp (cite by number), bio (shared include)
+  shortcodes/          #   note, rfp (cite by number), bio (shared include), figure (SVG)
 static/                # served as-is: style.css, fonts/, favicons, images
+  diagrams/            #   generated SVGs (committed; rendered by gen-diagrams.sh)
 .githooks/pre-commit   # syncs rfps.toml + runs the RFP check
-.github/workflows/     # CI: RFP check + zola build on PRs
+.github/workflows/     # CI: RFP check, zola build, diagram gen-check on PRs
 public/                # build output (git-ignored)
 ```
 

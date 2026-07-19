@@ -1,0 +1,33 @@
+# The CMake flow, left-to-right. `#` lines are comments.
+# Rendered by scripts/gen-diagrams.sh -> static/diagrams/cmake-pipeline.svg
+direction: right
+style.fill: transparent          # transparent canvas -> reads on light & dark
+
+# Nodes: `id: "label" { shape / style }`. \n is a line break in a label.
+src: "Source tree\n(CMakeLists.txt)" {
+  shape: package
+}
+cfg: "Configure\ncmake -S . -B build"
+gen: "Generate\nNinja / Makefiles" {
+  shape: page
+}
+bld: "Build\ncmake --build build"
+out: "Artifacts\n(bin/, lib/)" {
+  shape: cylinder
+  style.stroke: "#9a3b16"        # site accent colour
+}
+
+# Edges, with optional labels after the colon:
+src -> cfg: edit
+cfg -> gen: cache
+gen -> bld
+bld -> out
+
+# A container groups nodes into a labelled box:
+deps: "Fetched dependencies" {
+  fmt: fmtlib
+  cli: CLI11
+}
+deps -> cfg: find_package {
+  style.stroke-dash: 3           # dashed edge
+}

@@ -1,0 +1,17 @@
+{#- Embed a build-time SVG diagram/chart from static/diagrams/.
+
+      {{ figure(src="cmake-pipeline", caption="…", alt="…", label="Figure") }}
+
+    `src` is the filename stem under static/diagrams/ (no .svg). The SVG is
+    inlined (like the bio shortcode inlines markdown) so it scales with the
+    page and can inherit theme colours. `caption`, `alt`, and `label` optional.
+    Sources live in assets/diagrams/; run `mise run gen` to (re)render. -#}
+<figure class="figure" role="group"{% if alt %} aria-label="{{ alt }}"{% endif %}>
+  <span class="label">{{ label | default(value="Figure") }}</span>
+  <div class="figure-body">
+    {{ load_data(path="static/diagrams/" ~ src ~ ".svg", format="plain") | safe }}
+  </div>
+  {%- if caption %}
+  <figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>
+  {%- endif %}
+</figure>
